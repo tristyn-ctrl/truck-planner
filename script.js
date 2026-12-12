@@ -13,6 +13,15 @@ async function getForecast() {
     const response = await fetch(url);
     const data = await response.json();
     console.log(data);
+
+    results.textContent = "";
+
+    for (let i = 0; i < data.daily.time.length; i++) {
+        const row = document.createElement("li");
+        row.className = "list-group-item";
+        row.textContent = `Date: ${data.daily.time[i]} High Temp: ${data.daily.temperature_2m_max[i]} Precipitation: ${data.daily.precipitation_probability_max[i]}`;
+        results.appendChild(row);
+    }
 }
 
 forecastBtn.addEventListener("click", getForecast);
